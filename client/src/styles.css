@@ -1,0 +1,170 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/fraunces';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+
+  --color-evergreen: #123b2a;
+  --color-evergreen-900: #0b281c;
+  --color-pine: #1e5a3b;
+  --color-pine-600: #2a7150;
+  --color-pine-100: #dcebe2;
+  --color-pine-50: #eef6f1;
+  --color-berry: #b8323c;
+  --color-berry-700: #9a2830;
+  --color-berry-100: #f7dfe1;
+  --color-berry-50: #fcf1f2;
+  --color-gold: #d6ad60;
+  --color-gold-700: #8a6a26;
+  --color-gold-100: #f6ecd6;
+  --color-snow: #fafcf9;
+  --color-cream: #f4f0e6;
+  --color-cream-200: #ebe4d2;
+  --color-charcoal: #202923;
+  --color-moss: #5b6b61;
+
+  --shadow-soft: 0 1px 2px rgb(18 59 42 / 0.05), 0 8px 24px -6px rgb(18 59 42 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(18 59 42 / 0.06), 0 18px 40px -12px rgb(18 59 42 / 0.25);
+
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-snow font-sans text-charcoal;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight text-evergreen;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--color-gold-100);
+  }
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition
+    disabled:cursor-not-allowed disabled:opacity-55;
+}
+
+@layer components {
+  .btn-primary {
+    @apply btn bg-berry text-white shadow-soft hover:bg-berry-700 active:translate-y-px;
+  }
+  .btn-green {
+    @apply btn bg-evergreen text-white shadow-soft hover:bg-pine active:translate-y-px;
+  }
+  .btn-secondary {
+    @apply btn border border-cream-200 bg-white text-evergreen hover:border-pine-600/40 hover:bg-pine-50;
+  }
+  .btn-ghost {
+    @apply btn text-evergreen hover:bg-pine-50;
+  }
+  .btn-danger {
+    @apply btn border border-berry/30 bg-berry-50 text-berry-700 hover:bg-berry-100;
+  }
+  .btn-sm {
+    @apply min-h-9 px-3.5 py-1.5 text-xs;
+  }
+  .card {
+    @apply rounded-3xl border border-cream-200/70 bg-white shadow-soft;
+  }
+  .card-pad {
+    @apply p-5 sm:p-7;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-evergreen;
+  }
+  .hint {
+    @apply mt-1.5 text-xs text-moss;
+  }
+  .input {
+    @apply block w-full rounded-xl border border-cream-200 bg-white px-3.5 py-2.5 text-[15px] text-charcoal shadow-[inset_0_1px_2px_rgb(18_59_42/0.04)]
+      placeholder:text-moss/60 focus:border-pine-600 focus:outline-none focus:ring-4 focus:ring-pine-100 disabled:bg-cream/50;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.16em] text-gold-700;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset;
+  }
+  .table-wrap {
+    @apply overflow-x-auto rounded-2xl border border-cream-200;
+  }
+  .table {
+    @apply w-full min-w-[640px] border-collapse text-left text-sm;
+  }
+  .table th {
+    @apply bg-cream/60 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-moss;
+  }
+  .table td {
+    @apply border-t border-cream-200 px-4 py-3 align-middle;
+  }
+  .link {
+    @apply font-semibold text-pine underline decoration-gold/70 decoration-2 underline-offset-4 hover:text-evergreen;
+  }
+}
+
+/* Festive backdrops (pure CSS, no external assets) */
+.bg-festive {
+  background-color: var(--color-evergreen);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgb(255 255 255 / 0.12) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 72% 32%, rgb(255 255 255 / 0.1) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 38% 72%, rgb(255 255 255 / 0.1) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 88% 84%, rgb(214 173 96 / 0.25) 0 1.5px, transparent 2px),
+    radial-gradient(120% 90% at 50% 0%, #1e5a3b 0%, #123b2a 55%, #0b281c 100%);
+  background-size:
+    140px 140px,
+    190px 190px,
+    170px 170px,
+    230px 230px,
+    100% 100%;
+}
+
+.bg-paper {
+  background-color: var(--color-snow);
+  background-image:
+    radial-gradient(circle at 20% 0%, rgb(214 173 96 / 0.1), transparent 40%),
+    radial-gradient(circle at 100% 30%, rgb(30 90 59 / 0.07), transparent 35%);
+}
+
+.ribbon-rule {
+  height: 4px;
+  background: repeating-linear-gradient(135deg, var(--color-berry) 0 10px, #fff 10px 14px, var(--color-berry) 14px 24px);
+  opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
