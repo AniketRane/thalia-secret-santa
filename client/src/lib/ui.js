@@ -104,3 +104,6 @@ export function toLocalInput(iso) {
 export function fromLocalInput(v) {
   return v ? new Date(v).toISOString() : null;
 }
+
+/** Public source code: lets anyone verify how the draw works. */
+export const REPO_URL = 'https://github.com/AniketRane/thalia-secret-santa';

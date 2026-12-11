@@ -1,6 +1,7 @@
 <script setup>
 import Snowfall from './Snowfall.vue';
 import BrandMark from './BrandMark.vue';
+import { REPO_URL } from '@/lib/ui.js';
 </script>
 
 <template>
@@ -15,6 +16,7 @@ import BrandMark from './BrandMark.vue';
     </main>
     <footer class="relative z-10 px-5 pb-6 text-center text-xs text-white/60">
       Thalia Technologies Pvt. Ltd. · Made with care (and a little tinsel)
+      · <a :href="REPO_URL" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-white">Open source on GitHub</a>
     </footer>
   </div>
 </template>

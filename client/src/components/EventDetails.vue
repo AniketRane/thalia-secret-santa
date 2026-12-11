@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue';
-import { CalendarHeart, Wallet, MapPin, ScrollText } from 'lucide-vue-next';
+import { CalendarHeart, Wallet, MapPin, ScrollText, ShieldCheck } from 'lucide-vue-next';
+import { REPO_URL } from '@/lib/ui.js';
 import { formatLongDate, formatDate, formatBudget } from '@/lib/ui.js';
 
 const props = defineProps({ event: { type: Object, required: true } });
@@ -34,6 +35,20 @@ const rows = computed(() =>
         <ScrollText class="h-4 w-4" aria-hidden="true" /> Gift guidelines
       </h3>
       <p class="mt-2 whitespace-pre-line text-sm leading-relaxed">{{ event.guidelines }}</p>
+    </div>
+    <div class="mt-5 rounded-2xl border border-gold/40 bg-gold-100/40 p-4">
+      <h3 class="flex items-center gap-2 font-sans text-sm font-semibold text-evergreen">
+        <ShieldCheck class="h-4 w-4" aria-hidden="true" /> A fair draw, guaranteed
+      </h3>
+      <p class="mt-2 text-sm leading-relaxed">
+        Names are matched by a computer using cryptographically secure randomness: every possible pairing is equally
+        likely, and nobody can draw themselves. No one, not even the organisers, can pick, influence or look up who
+        got whom: each match is encrypted so only the person who drew it can read it.
+      </p>
+      <p class="mt-2 text-sm leading-relaxed">
+        Don't just take our word for it: the app is open source, so anyone can read exactly how the draw works on
+        <a :href="REPO_URL" target="_blank" rel="noopener noreferrer" class="link">GitHub</a>.
+      </p>
     </div>
   </section>
 </template>
