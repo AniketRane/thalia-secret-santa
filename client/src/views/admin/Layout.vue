@@ -1,4 +1,5 @@
 <script setup>
+import SiteFooter from '@/components/SiteFooter.vue';
 import { computed, onMounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { LayoutDashboard, Users, Shuffle, Mail, Settings2, History, UserCog, LogOut, CalendarRange, ShieldCheck } from 'lucide-vue-next';
@@ -89,6 +90,7 @@ async function signOut() {
         <ShieldCheck class="h-4 w-4" aria-hidden="true" /> Organisers can see participation status only. Assignments, messages and wishlists are
         stored encrypted.
       </p>
+      <SiteFooter class="mt-3" />
     </div>
   </div>
 </template>

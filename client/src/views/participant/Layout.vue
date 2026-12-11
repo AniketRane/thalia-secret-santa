@@ -1,4 +1,5 @@
 <script setup>
+import SiteFooter from '@/components/SiteFooter.vue';
 import { computed, ref, watch, onMounted, onUnmounted } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import { Home, Gift, MessagesSquare, Heart, Settings, LogOut, Mail, X } from 'lucide-vue-next';
@@ -102,6 +103,8 @@ async function signOut() {
     <main id="main" class="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
       <RouterView />
     </main>
+
+    <SiteFooter class="pb-2" />
 
     <!-- Mobile tab bar -->
     <nav
